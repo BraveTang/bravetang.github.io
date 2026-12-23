@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#eef6ff">
-  <title>《十岁，向未来出发》MV · 唐俊熙</title>
-  <meta name="description" content="音乐作品 MV《十岁，向未来出发》｜作者：唐俊熙（2023级5班）· 点击即可播放并查看同步歌词">
-  <meta property="og:title" content="《十岁，向未来出发》MV">
-  <meta property="og:description" content="作者：唐俊熙（2023级5班）· 点击即可收听观看">
-  <meta property="og:image" content="https://bravetang.github.io/ten-years/photos/04.jpg">
-  <meta property="og:type" content="video.other">
+  <title>《十岁，向未来出发》 · 唐俊熙</title>
+  <meta name="description" content="作品《十岁，向未来出发》｜作者：唐俊熙（2023级5班）· 点击即可收听并查看同步歌词">
+  <meta property="og:title" content="《十岁，向未来出发》">
+  <meta property="og:description" content="作者：唐俊熙（2023级5班）· 点击即可收听">
+  <meta property="og:image" content="https://bravetang.github.io/ten-years/cover.jpg">
+  <meta property="og:type" content="music.song">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M26 42a5 5 0 1 1-4-4.9V21.5l22-4.5v19a5 5 0 1 1-4-4.9V22.8l-14 2.9V42z' fill='%23fff'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -22,7 +22,6 @@
       --text-secondary: #475569;
       --text-muted: #94a3b8;
       --accent: #2563eb;
-      --accent-light: #38bdf8;
       --accent-soft: #eff6ff;
       --track-bg: #e2e8f0;
       --lyrics-bg: rgba(248, 250, 252, 0.88);
@@ -51,7 +50,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
       position: relative;
       overflow-x: hidden;
     }
@@ -87,66 +86,77 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 26px;
       box-shadow: var(--shadow-card);
-      padding: 20px 18px 20px;
+      padding: 18px 18px 22px;
+      text-align: center;
     }
 
-    /* Compact Header */
-    .header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      text-align: left;
+    /* 16:9 Full-frame Album Cover */
+    .cover-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e2e8f0;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      margin-bottom: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .title-group {
-      min-width: 0;
-      flex: 1;
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.6s ease;
     }
 
-    .title {
-      font-size: clamp(1.15rem, 4.8vw, 1.38rem);
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-      margin-bottom: 3px;
+    .is-playing .cover-img {
+      transform: scale(1.025);
     }
 
-    .author {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .mv-pill {
-      flex-shrink: 0;
+    .cover-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-top: 2px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+
+    .is-playing .cover-badge {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .mini-eq {
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 11px;
+      height: 10px;
     }
 
     .mini-eq span {
@@ -154,298 +164,45 @@
       width: 2.5px;
       height: 4px;
       border-radius: 99px;
-      background: var(--accent);
-      transition: height 0.2s ease;
-    }
-
-    .mini-eq span:nth-child(2) { height: 8px; }
-    .mini-eq span:nth-child(3) { height: 6px; }
-
-    .is-playing .mini-eq span:nth-child(1) { animation: mini-eq 0.85s ease-in-out infinite; }
-    .is-playing .mini-eq span:nth-child(2) { animation: mini-eq 0.7s ease-in-out 0.16s infinite; }
-    .is-playing .mini-eq span:nth-child(3) { animation: mini-eq 0.95s ease-in-out 0.3s infinite; }
-
-    @keyframes mini-eq {
-      0%, 100% { height: 3px; }
-      50% { height: 11px; }
-    }
-
-    /* MV Stage */
-    .mv-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #0f172a;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-      margin-bottom: 14px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .mv-slides {
-      position: absolute;
-      inset: 0;
-    }
-
-    .mv-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1.15s ease-in-out;
-      will-change: opacity;
-      overflow: hidden;
-    }
-
-    .mv-slide.is-visible {
-      opacity: 1;
-      z-index: 1;
-    }
-
-    .mv-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.02);
-      will-change: transform;
-    }
-
-    /* Tailored safe focal points so every child & teacher stays framed */
-    .mv-slide[data-photo="0"] img { object-position: 50% 52%; }
-    .mv-slide[data-photo="1"] img { object-position: 50% 62%; }
-    .mv-slide[data-photo="2"] img { object-position: 50% 42%; }
-    .mv-slide[data-photo="3"] img { object-position: 50% 38%; }
-
-    /* Subtle Ken Burns motion classes */
-    .mv-slide.motion-zoom-in img {
-      animation: kb-zoom-in 16s ease-out forwards;
-    }
-    .mv-slide.motion-zoom-out img {
-      animation: kb-zoom-out 16s ease-out forwards;
-    }
-    .mv-slide.motion-pan-left img {
-      animation: kb-pan-left 16s ease-in-out forwards;
-    }
-    .mv-slide.motion-pan-right img {
-      animation: kb-pan-right 16s ease-in-out forwards;
-    }
-
-    .card:not(.is-playing) .mv-slide img {
-      animation-play-state: paused !important;
-    }
-
-    @keyframes kb-zoom-in {
-      0%   { transform: scale(1.00) translate3d(0, 0, 0); }
-      100% { transform: scale(1.08) translate3d(0, -1%, 0); }
-    }
-
-    @keyframes kb-zoom-out {
-      0%   { transform: scale(1.08) translate3d(0, -1%, 0); }
-      100% { transform: scale(1.00) translate3d(0, 0, 0); }
-    }
-
-    @keyframes kb-pan-left {
-      0%   { transform: scale(1.06) translate3d(1.6%, 0, 0); }
-      100% { transform: scale(1.06) translate3d(-1.6%, 0, 0); }
-    }
-
-    @keyframes kb-pan-right {
-      0%   { transform: scale(1.06) translate3d(-1.6%, 0, 0); }
-      100% { transform: scale(1.06) translate3d(1.6%, 0, 0); }
-    }
-
-    /* Warm sunlit cinematic scrim */
-    .mv-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        rgba(15, 23, 42, 0.24) 0%,
-        rgba(15, 23, 42, 0) 26%,
-        rgba(15, 23, 42, 0) 56%,
-        rgba(15, 23, 42, 0.72) 100%
-      );
-    }
-
-    .mv-topbar {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 10px;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .mv-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.36);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .mv-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.45);
-      transition: width 0.3s ease, background-color 0.3s ease;
-    }
-
-    .mv-dot.is-active {
-      width: 16px;
       background: #ffffff;
     }
 
-    .mv-fs-btn {
-      pointer-events: auto;
-      width: 30px;
-      height: 30px;
-      border: none;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+    .is-playing .mini-eq span:nth-child(1) { animation: mini-eq 0.85s ease-in-out infinite; }
+    .is-playing .mini-eq span:nth-child(2) { animation: mini-eq 0.70s ease-in-out 0.16s infinite; }
+    .is-playing .mini-eq span:nth-child(3) { animation: mini-eq 0.95s ease-in-out 0.30s infinite; }
+
+    @keyframes mini-eq {
+      0%, 100% { height: 3px; }
+      50% { height: 10px; }
     }
 
-    .mv-fs-btn:hover {
-      background: rgba(15, 23, 42, 0.65);
+    /* Song Meta */
+    .meta {
+      margin-bottom: 15px;
     }
 
-    .mv-fs-btn:active {
-      transform: scale(0.92);
+    .title {
+      font-size: clamp(1.22rem, 5.2vw, 1.46rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+      text-wrap: balance;
     }
 
-    .mv-fs-btn svg {
-      width: 15px;
-      height: 15px;
+    .author {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    /* Center play overlay when paused */
-    .mv-center-play {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(1);
-      z-index: 4;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: rgba(37, 99, 235, 0.88);
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 1;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .mv-center-play svg {
-      width: 24px;
-      height: 24px;
-      transform: translateX(2px);
-    }
-
-    .is-playing .mv-center-play {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.18);
-    }
-
-    /* Live MV Subtitle */
-    .mv-subtitle-wrap {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 11px;
-      z-index: 3;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .mv-subtitle {
-      display: inline-block;
-      max-width: 100%;
-      padding: 4px 12px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.38);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      color: #ffffff;
-      font-size: clamp(13.5px, 3.8vw, 15.5px);
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.02em;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .mv-subtitle.is-swap {
-      opacity: 0.25;
-      transform: translateY(3px);
-    }
-
-    /* Theater / Expanded MV Mode (works on iOS Safari & WeChat too) */
-    .mv-stage.is-expanded {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      aspect-ratio: auto;
-      border-radius: 0;
-      margin: 0;
-      background: #020617;
-    }
-
-    .mv-stage.is-expanded .mv-slide img {
-      object-fit: contain;
-    }
-
-    .mv-stage.is-expanded .mv-topbar {
-      top: max(16px, env(safe-area-inset-top));
-      left: 16px;
-      right: 16px;
-    }
-
-    .mv-stage.is-expanded .mv-subtitle-wrap {
-      bottom: max(28px, env(safe-area-inset-bottom));
-      left: 20px;
-      right: 20px;
-    }
-
-    .mv-stage.is-expanded .mv-subtitle {
-      font-size: clamp(16px, 4.5vw, 22px);
-      padding: 8px 18px;
-      background: rgba(15, 23, 42, 0.62);
-    }
-
-    /* Synced Lyrics Panel */
+    /* Synced Lyrics Area */
     .lyrics-box {
       position: relative;
-      height: clamp(136px, 22dvh, 184px);
-      margin-bottom: 14px;
-      border-radius: 16px;
+      height: clamp(162px, 26dvh, 224px);
+      margin-bottom: 16px;
+      border-radius: 18px;
       background: var(--lyrics-bg);
       border: 1px solid rgba(226, 232, 240, 0.85);
       overflow: hidden;
@@ -455,21 +212,21 @@
       height: 100%;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 62px 12px;
+      padding: 72px 12px;
       scrollbar-width: none;
       -ms-overflow-style: none;
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        #000 22%,
-        #000 78%,
+        #000 20%,
+        #000 80%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        #000 22%,
-        #000 78%,
+        #000 20%,
+        #000 80%,
         transparent 100%
       );
     }
@@ -484,10 +241,10 @@
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.55;
       color: var(--text-muted);
-      padding: 5.5px 10px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
       text-align: center;
@@ -500,7 +257,7 @@
 
     .lyric-line.is-active {
       color: var(--accent);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       background: rgba(239, 246, 255, 0.92);
       transform: scale(1.02);
@@ -511,10 +268,10 @@
       letter-spacing: 0.05em;
     }
 
-    /* Progress & Controls */
+    /* Progress */
     .progress-section {
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .progress-slider {
@@ -538,8 +295,8 @@
     .progress-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid var(--accent);
@@ -548,8 +305,8 @@
     }
 
     .progress-slider::-moz-range-thumb {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid var(--accent);
@@ -561,22 +318,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 7px;
-      font-size: 11.5px;
+      margin-top: 8px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
     }
 
-    .controls-row {
+    /* Controls */
+    .player-controls {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .play-btn {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border: none;
       border-radius: 50%;
       background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
@@ -590,6 +348,10 @@
       outline: none;
     }
 
+    .play-btn:hover {
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.36);
+    }
+
     .play-btn:active {
       transform: scale(0.93);
     }
@@ -599,8 +361,8 @@
     }
 
     .play-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       display: block;
     }
 
@@ -613,8 +375,7 @@
       font-size: 0.8rem;
       font-weight: 500;
       color: var(--text-secondary);
-      min-height: 17px;
-      text-align: center;
+      min-height: 18px;
     }
 
     .status-text.is-error {
@@ -624,84 +385,32 @@
     .footer {
       position: relative;
       z-index: 1;
-      margin-top: 12px;
-      font-size: 11.5px;
+      margin-top: 14px;
+      font-size: 12px;
       color: var(--text-muted);
       letter-spacing: 0.04em;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mini-eq span,
-      .mv-slide img {
-        animation: none !important;
-      }
-      .mv-slide,
-      .lyric-line,
-      .mv-center-play,
-      .mv-subtitle {
-        transition: none !important;
-      }
+      .mini-eq span { animation: none !important; }
+      .cover-img, .cover-badge, .lyric-line, .play-btn { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="card" id="card">
-    <header class="header">
-      <div class="title-group">
-        <h1 class="title">《十岁，向未来出发》</h1>
-        <p class="author">作者：唐俊熙（2023级5班）</p>
-      </div>
-      <div class="mv-pill" aria-hidden="true">
+    <div class="cover-box" id="coverBox" title="点击播放或暂停">
+      <img class="cover-img" src="./cover.jpg" alt="《十岁，向未来出发》封面合照" loading="eager" decoding="async">
+      <div class="cover-badge" aria-hidden="true">
         <span class="mini-eq"><span></span><span></span><span></span></span>
-        <span>MV</span>
+        <span>播放中</span>
       </div>
+    </div>
+
+    <header class="meta">
+      <h1 class="title">《十岁，向未来出发》</h1>
+      <p class="author">作者：唐俊熙（2023级5班）</p>
     </header>
-
-    <section class="mv-stage" id="mvStage" aria-label="MV 画面，点击播放或暂停">
-      <div class="mv-slides" id="mvSlides">
-        <div class="mv-slide" data-photo="0">
-          <img src="./photos/01.jpg" alt="教室里师生欢度元旦大合影" loading="eager" decoding="async">
-        </div>
-        <div class="mv-slide" data-photo="1">
-          <img src="./photos/02.jpg" alt="实小新川分校研学旅行集体合影" loading="eager" decoding="async">
-        </div>
-        <div class="mv-slide" data-photo="2">
-          <img src="./photos/03.jpg" alt="操场跑道上的足球小将合影" loading="eager" decoding="async">
-        </div>
-        <div class="mv-slide is-visible" data-photo="3">
-          <img src="./photos/04.jpg" alt="阳光洒在实小新川操场上的足球队合影" loading="eager" decoding="async">
-        </div>
-      </div>
-
-      <div class="mv-scrim" aria-hidden="true"></div>
-
-      <div class="mv-topbar">
-        <div class="mv-dots" id="mvDots" aria-hidden="true">
-          <span class="mv-dot"></span>
-          <span class="mv-dot"></span>
-          <span class="mv-dot"></span>
-          <span class="mv-dot is-active"></span>
-        </div>
-        <button type="button" class="mv-fs-btn" id="fsBtn" aria-label="全屏观看 MV" title="全屏观看">
-          <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-          </svg>
-          <svg id="fsIconClose" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="mv-center-play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.86-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/>
-        </svg>
-      </div>
-
-      <div class="mv-subtitle-wrap">
-        <div class="mv-subtitle" id="mvSubtitle">《十岁，向未来出发》</div>
-      </div>
-    </section>
 
     <section class="lyrics-box" aria-label="同步歌词">
       <div class="lyrics-scroll" id="lyricsScroll"></div>
@@ -724,12 +433,12 @@
       </div>
     </div>
 
-    <div class="controls-row">
+    <div class="player-controls">
       <button
         type="button"
         class="play-btn"
         id="playBtn"
-        aria-label="播放《十岁，向未来出发》MV"
+        aria-label="播放《十岁，向未来出发》"
         aria-pressed="false"
       >
         <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -740,7 +449,7 @@
           <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6"/>
         </svg>
       </button>
-      <div class="status-text" id="statusText" aria-live="polite">点击画面或按钮播放 · 点击歌词可跳转</div>
+      <div class="status-text" id="statusText" aria-live="polite">点击播放 · 点击歌词可跳转</div>
     </div>
 
     <audio id="audio" preload="metadata" playsinline>
@@ -749,7 +458,7 @@
     </audio>
   </main>
 
-  <footer class="footer">成长纪念 MV · 扫码聆听</footer>
+  <footer class="footer">成长纪念 · 扫码聆听</footer>
 
   <script type="text/plain" id="fallbackLyrics">
 [00:00.00]♪ 前奏 ♪
@@ -790,11 +499,7 @@
     (function () {
       var audio = document.getElementById("audio");
       var card = document.getElementById("card");
-      var mvStage = document.getElementById("mvStage");
-      var mvSubtitle = document.getElementById("mvSubtitle");
-      var fsBtn = document.getElementById("fsBtn");
-      var fsIconExpand = document.getElementById("fsIconExpand");
-      var fsIconClose = document.getElementById("fsIconClose");
+      var coverBox = document.getElementById("coverBox");
       var playBtn = document.getElementById("playBtn");
       var statusText = document.getElementById("statusText");
       var progress = document.getElementById("progress");
@@ -803,38 +508,13 @@
       var lyricsScroll = document.getElementById("lyricsScroll");
       var fallbackLyricsEl = document.getElementById("fallbackLyrics");
 
-      var slideEls = Array.prototype.slice.call(document.querySelectorAll(".mv-slide"));
-      var dotEls = Array.prototype.slice.call(document.querySelectorAll(".mv-dot"));
-
-      // Storyboard synced to musical sections & lyrics:
-      // 0: 教室师生元旦合影  1: 实小新川研学大合影  2: 跑道足球好兄弟  3: 阳光实小新川足球队
-      var storyboard = [
-        { time: 0.00,   photo: 3, motion: "motion-zoom-in"   }, // 前奏 & 阳光照进实小新川的操场
-        { time: 23.60,  photo: 1, motion: "motion-zoom-out"  }, // 我们的书包里装满了大梦想
-        { time: 31.05,  photo: 0, motion: "motion-pan-right" }, // 老师们的目光 总是那么温暖 / 在成长的路上
-        { time: 47.00,  photo: 3, motion: "motion-pan-left"  }, // 十岁 是一道闪亮的光芒 / 奔跑在梦想的路上
-        { time: 54.80,  photo: 1, motion: "motion-zoom-in"   }, // 实小新川 见证我们的欢笑 / 天天向上
-        { time: 62.00,  photo: 2, motion: "motion-zoom-out"  }, // 张景奕 夏靖晨 唐俊熙 / 我们的友谊永远第一
-        { time: 68.90,  photo: 0, motion: "motion-zoom-in"   }, // 感恩有你 亲爱的老师们 / 黑板上写着未来的公式
-        { time: 84.60,  photo: 2, motion: "motion-pan-right" }, // 我们用欢笑 填满每一首诗
-        { time: 92.00,  photo: 0, motion: "motion-zoom-out"  }, // 胡老师/赵老师/宿老师 都在我心里
-        { time: 106.00, photo: 3, motion: "motion-zoom-in"   }, // 副歌2：十岁 是一道闪亮的光芒
-        { time: 113.90, photo: 1, motion: "motion-pan-left"  }, // 实小新川 见证我们的欢笑
-        { time: 121.10, photo: 2, motion: "motion-zoom-in"   }, // 张景奕 夏靖晨 唐俊熙 / 友谊永远第一
-        { time: 127.95, photo: 0, motion: "motion-pan-right" }, // 感恩有你 亲爱的老师们
-        { time: 136.40, photo: 1, motion: "motion-zoom-out"  }, // 实小新川 是我们最美的家
-        { time: 143.90, photo: 3, motion: "motion-zoom-in"   }  // 我们十岁啦 一起向未来出发
-      ];
-
       var isSeeking = false;
       var hasError = false;
       var lyrics = [];
       var lyricEls = [];
-      var activeLyricIdx = -1;
-      var activeSceneIdx = -1;
+      var activeIndex = -1;
       var userScrollingUntil = 0;
       var rafId = null;
-      var subtitleSwapTimer = null;
 
       function formatTime(sec) {
         if (!Number.isFinite(sec) || sec < 0) return "--:--";
@@ -872,52 +552,10 @@
         return result;
       }
 
-      function applyMotion(slideEl, motionClass) {
-        slideEl.classList.remove("motion-zoom-in", "motion-zoom-out", "motion-pan-left", "motion-pan-right");
-        // Force reflow to restart Ken Burns cleanly on scene entry
-        void slideEl.offsetWidth;
-        slideEl.classList.add(motionClass);
-      }
-
-      function syncScene(currentSec) {
-        var t = currentSec + 0.12;
-        var sceneIdx = 0;
-        for (var i = storyboard.length - 1; i >= 0; i--) {
-          if (t >= storyboard[i].time) {
-            sceneIdx = i;
-            break;
-          }
-        }
-        if (sceneIdx === activeSceneIdx) return;
-        activeSceneIdx = sceneIdx;
-
-        var scene = storyboard[sceneIdx];
-        for (var k = 0; k < slideEls.length; k++) {
-          var isTarget = (k === scene.photo);
-          slideEls[k].classList.toggle("is-visible", isTarget);
-          if (isTarget) {
-            applyMotion(slideEls[k], scene.motion);
-          }
-        }
-        for (var d = 0; d < dotEls.length; d++) {
-          dotEls[d].classList.toggle("is-active", d === scene.photo);
-        }
-      }
-
-      function updateSubtitle(text) {
-        if (!mvSubtitle || mvSubtitle.textContent === text) return;
-        mvSubtitle.classList.add("is-swap");
-        if (subtitleSwapTimer) clearTimeout(subtitleSwapTimer);
-        subtitleSwapTimer = setTimeout(function () {
-          mvSubtitle.textContent = text;
-          mvSubtitle.classList.remove("is-swap");
-        }, 120);
-      }
-
       function renderLyrics(items) {
         lyrics = items;
         lyricEls = [];
-        activeLyricIdx = -1;
+        activeIndex = -1;
         lyricsScroll.innerHTML = "";
         var frag = document.createDocumentFragment();
         for (var i = 0; i < items.length; i++) {
@@ -934,7 +572,7 @@
           lyricEls.push(btn);
         }
         lyricsScroll.appendChild(frag);
-        syncAll(audio.currentTime || 0, true);
+        syncLyrics(audio.currentTime || 0, true);
       }
 
       function centerLyric(index, instant) {
@@ -963,27 +601,14 @@
             break;
           }
         }
-        if (idx === activeLyricIdx && !forceCenter) return;
-        activeLyricIdx = idx;
-
+        if (idx === activeIndex && !forceCenter) return;
+        activeIndex = idx;
         for (var k = 0; k < lyricEls.length; k++) {
           lyricEls[k].classList.toggle("is-active", k === idx);
         }
-
-        var displayLine = lyrics[idx].text;
-        if (idx === 0 && currentSec < 1.5 && audio.paused) {
-          displayLine = "《十岁，向未来出发》";
-        }
-        updateSubtitle(displayLine);
-
         if (forceCenter || Date.now() > userScrollingUntil) {
           centerLyric(idx, forceCenter && currentSec === 0);
         }
-      }
-
-      function syncAll(currentSec, forceCenter) {
-        syncScene(currentSec);
-        syncLyrics(currentSec, forceCenter);
       }
 
       function seekToLyric(index) {
@@ -992,7 +617,7 @@
         var targetTime = lyrics[index].time;
         var startPlayback = function () {
           try { audio.currentTime = targetTime; } catch (_) {}
-          syncAll(targetTime, true);
+          syncLyrics(targetTime, true);
           if (audio.paused) {
             var p = audio.play();
             if (p && typeof p.catch === "function") p.catch(function () {});
@@ -1052,7 +677,7 @@
       function setPlayingUI(playing) {
         card.classList.toggle("is-playing", playing);
         playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-        playBtn.setAttribute("aria-label", playing ? "暂停播放" : "播放《十岁，向未来出发》MV");
+        playBtn.setAttribute("aria-label", playing ? "暂停播放" : "播放《十岁，向未来出发》");
       }
 
       function updateDuration() {
@@ -1064,9 +689,7 @@
       function startSyncLoop() {
         if (rafId !== null) return;
         function tick() {
-          if (!isSeeking) {
-            syncAll(audio.currentTime, false);
-          }
+          if (!isSeeking) syncLyrics(audio.currentTime, false);
           if (!audio.paused && !audio.ended) {
             rafId = requestAnimationFrame(tick);
           } else {
@@ -1095,7 +718,7 @@
             playPromise
               .then(function () {
                 setPlayingUI(true);
-                setStatus("MV 播放中 · 点击歌词可跳转", false);
+                setStatus("正在播放 · 点击歌词可跳转", false);
                 startSyncLoop();
               })
               .catch(function () {
@@ -1108,28 +731,8 @@
         }
       }
 
-      function setExpandedUI(expanded) {
-        mvStage.classList.toggle("is-expanded", expanded);
-        fsIconExpand.style.display = expanded ? "none" : "block";
-        fsIconClose.style.display = expanded ? "block" : "none";
-        fsBtn.setAttribute("aria-label", expanded ? "退出全屏" : "全屏观看 MV");
-      }
-
-      function toggleExpand(e) {
-        if (e) e.stopPropagation();
-        var next = !mvStage.classList.contains("is-expanded");
-        setExpandedUI(next);
-      }
-
       playBtn.addEventListener("click", togglePlay);
-      mvStage.addEventListener("click", togglePlay);
-      fsBtn.addEventListener("click", toggleExpand);
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && mvStage.classList.contains("is-expanded")) {
-          setExpandedUI(false);
-        }
-      });
+      coverBox.addEventListener("click", togglePlay);
 
       audio.addEventListener("loadedmetadata", updateDuration);
       audio.addEventListener("durationchange", updateDuration);
@@ -1137,7 +740,7 @@
       audio.addEventListener("playing", function () {
         hasError = false;
         setPlayingUI(true);
-        setStatus("MV 播放中 · 点击歌词可跳转", false);
+        setStatus("正在播放 · 点击歌词可跳转", false);
         startSyncLoop();
       });
 
@@ -1148,15 +751,15 @@
       audio.addEventListener("pause", function () {
         setPlayingUI(false);
         stopSyncLoop();
-        if (!audio.ended && !hasError) setStatus("已暂停 · 点击画面或按钮继续", false);
+        if (!audio.ended && !hasError) setStatus("已暂停 · 点击继续", false);
       });
 
       audio.addEventListener("ended", function () {
         setPlayingUI(false);
         stopSyncLoop();
         setProgressUI(1);
-        syncAll(audio.duration || 999, true);
-        setStatus("播放完成 · 点击重播 MV", false);
+        syncLyrics(audio.duration || 999, true);
+        setStatus("播放完成 · 点击重听", false);
       });
 
       audio.addEventListener("error", function () {
@@ -1172,7 +775,7 @@
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           setProgressUI(audio.currentTime / audio.duration);
         }
-        syncAll(audio.currentTime, false);
+        syncLyrics(audio.currentTime, false);
       });
 
       progress.addEventListener("input", function () {
@@ -1182,7 +785,7 @@
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           var target = ratio * audio.duration;
           currentTimeEl.textContent = formatTime(target);
-          syncAll(target, true);
+          syncLyrics(target, true);
         }
       });
 
@@ -1191,7 +794,7 @@
         var ratio = Number(progress.value) / 1000;
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           audio.currentTime = ratio * audio.duration;
-          syncAll(audio.currentTime, true);
+          syncLyrics(audio.currentTime, true);
         }
         isSeeking = false;
       }
@@ -1205,9 +808,9 @@
           navigator.mediaSession.metadata = new MediaMetadata({
             title: "十岁，向未来出发",
             artist: "唐俊熙（2023级5班）",
-            album: "成长作品集 MV",
+            album: "成长作品集",
             artwork: [
-              { src: "./photos/04.jpg", sizes: "1280x853", type: "image/jpeg" }
+              { src: "./cover.jpg", sizes: "1440x810", type: "image/jpeg" }
             ]
           });
         } catch (_) {}
