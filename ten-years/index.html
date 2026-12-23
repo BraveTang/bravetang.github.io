@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f9ff">
+  <title>《十岁，向未来出发》 · 唐俊熙</title>
+  <meta name="description" content="作品《十岁，向未来出发》｜作者：唐俊熙（2023级5班）· 点击即可收听">
+  <meta property="og:title" content="《十岁，向未来出发》">
+  <meta property="og:description" content="作者：唐俊熙（2023级5班）· 点击即可收听">
+  <meta property="og:type" content="music.song">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M26 42a5 5 0 1 1-4-4.9V21.5l22-4.5v19a5 5 0 1 1-4-4.9V22.8l-14 2.9V42z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-top: #eef6ff;
+      --bg-mid: #ffffff;
+      --bg-bottom: #fff9f0;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(203, 213, 225, 0.65);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-light: #38bdf8;
+      --accent-soft: #eff6ff;
+      --track-bg: #e2e8f0;
+      --shadow-card: 0 22px 54px rgba(15, 42, 74, 0.08), 0 4px 14px rgba(15, 42, 74, 0.04);
+      --shadow-btn: 0 12px 28px rgba(37, 99, 235, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ambient glow */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(48px);
+      opacity: 0.55;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      top: -80px;
+      left: -60px;
+      background: #dbeafe;
+    }
+
+    body::after {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      right: -60px;
+      background: #fef3c7;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 392px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      padding: 36px 28px 30px;
+      text-align: center;
+    }
+
+    .cover-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.3);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .is-playing .cover-ring {
+      opacity: 1;
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.94);
+        opacity: 0.65;
+      }
+      70% {
+        transform: scale(1.16);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.16);
+        opacity: 0;
+      }
+    }
+
+    .cover {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-note {
+      width: 40px;
+      height: 40px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .is-playing .cover-note {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .eq-bars {
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .is-playing .eq-bars {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 5px;
+      height: 10px;
+      border-radius: 99px;
+      background: #ffffff;
+    }
+
+    .is-playing .eq-bars span:nth-child(1) {
+      animation: eq 0.9s ease-in-out infinite;
+    }
+
+    .is-playing .eq-bars span:nth-child(2) {
+      animation: eq 0.75s ease-in-out 0.18s infinite;
+    }
+
+    .is-playing .eq-bars span:nth-child(3) {
+      animation: eq 1.05s ease-in-out 0.32s infinite;
+    }
+
+    .is-playing .eq-bars span:nth-child(4) {
+      animation: eq 0.82s ease-in-out 0.1s infinite;
+    }
+
+    @keyframes eq {
+      0%, 100% { height: 8px; }
+      50% { height: 28px; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .title {
+      font-size: clamp(1.35rem, 6vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      text-wrap: balance;
+    }
+
+    .author {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .play-btn {
+      width: 78px;
+      height: 78px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      position: relative;
+      outline: none;
+    }
+
+    .play-btn:hover {
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.38);
+    }
+
+    .play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .play-btn:focus-visible {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), var(--shadow-btn);
+    }
+
+    .play-btn svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .icon-play {
+      transform: translateX(2px);
+    }
+
+    .icon-pause {
+      display: none;
+    }
+
+    .is-playing .icon-play {
+      display: none;
+    }
+
+    .is-playing .icon-pause {
+      display: block;
+    }
+
+    .status-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .status-text.is-error {
+      color: #dc2626;
+    }
+
+    .progress-section {
+      width: 100%;
+    }
+
+    .progress-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) var(--progress, 0%),
+        var(--track-bg) var(--progress, 0%),
+        var(--track-bg) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .progress-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .progress-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+    }
+
+    .progress-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-ring,
+      .eq-bars span {
+        animation: none !important;
+      }
+      .play-btn,
+      .cover-note,
+      .eq-bars {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="cover-wrap" aria-hidden="true">
+      <div class="cover-ring"></div>
+      <div class="cover">
+        <svg class="cover-note" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 17.5a2.5 2.5 0 1 1-1.5-2.29V6.4a1 1 0 0 1 .78-.98l9.5-2.1a1 1 0 0 1 1.22.98v9.9a2.5 2.5 0 1 1-1.5-2.29V7.55l-7.5 1.66v8.29Z"/>
+        </svg>
+        <div class="eq-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">AI 原创音乐作品</div>
+    <h1 class="title">《十岁，向未来出发》</h1>
+    <p class="author">作者：唐俊熙（2023级5班）</p>
+
+    <div class="player-controls">
+      <button
+        type="button"
+        class="play-btn"
+        id="playBtn"
+        aria-label="播放《十岁，向未来出发》"
+        aria-pressed="false"
+      >
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.86-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4.5" width="4.2" height="15" rx="1.6"/>
+          <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6"/>
+        </svg>
+      </button>
+      <div class="status-text" id="statusText" aria-live="polite">点击播放</div>
+    </div>
+
+    <div class="progress-section">
+      <input
+        type="range"
+        id="progress"
+        class="progress-slider"
+        min="0"
+        max="1000"
+        value="0"
+        step="1"
+        aria-label="播放进度"
+      >
+      <div class="time-row">
+        <span id="currentTime">00:00</span>
+        <span id="duration">--:--</span>
+      </div>
+    </div>
+
+    <audio id="audio" preload="metadata" playsinline>
+      <source src="./audio.mp3" type="audio/mpeg">
+      您的浏览器暂不支持在线音频播放。
+    </audio>
+  </main>
+
+  <footer class="footer">成长纪念 · 扫码聆听</footer>
+
+  <script>
+    (function () {
+      var audio = document.getElementById("audio");
+      var card = document.getElementById("card");
+      var playBtn = document.getElementById("playBtn");
+      var statusText = document.getElementById("statusText");
+      var progress = document.getElementById("progress");
+      var currentTimeEl = document.getElementById("currentTime");
+      var durationEl = document.getElementById("duration");
+
+      var isSeeking = false;
+      var hasError = false;
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "--:--";
+        var total = Math.floor(sec);
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function setProgressUI(ratio) {
+        var clamped = Math.max(0, Math.min(1, ratio || 0));
+        progress.value = String(Math.round(clamped * 1000));
+        progress.style.setProperty("--progress", (clamped * 100).toFixed(2) + "%");
+      }
+
+      function setStatus(text, isError) {
+        statusText.textContent = text;
+        statusText.classList.toggle("is-error", Boolean(isError));
+      }
+
+      function setPlayingUI(playing) {
+        card.classList.toggle("is-playing", playing);
+        playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        playBtn.setAttribute("aria-label", playing ? "暂停播放" : "播放《十岁，向未来出发》");
+      }
+
+      function updateDuration() {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          durationEl.textContent = formatTime(audio.duration);
+        }
+      }
+
+      function togglePlay() {
+        if (hasError) {
+          hasError = false;
+          audio.load();
+        }
+
+        if (audio.paused || audio.ended) {
+          setStatus("正在加载音频…", false);
+          var playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(function () {
+                setPlayingUI(true);
+                setStatus("正在播放", false);
+              })
+              .catch(function () {
+                setPlayingUI(false);
+                setStatus("请再点一次播放按钮开始收听", false);
+              });
+          }
+        } else {
+          audio.pause();
+        }
+      }
+
+      playBtn.addEventListener("click", togglePlay);
+
+      audio.addEventListener("loadedmetadata", updateDuration);
+      audio.addEventListener("durationchange", updateDuration);
+
+      audio.addEventListener("playing", function () {
+        hasError = false;
+        setPlayingUI(true);
+        setStatus("正在播放", false);
+      });
+
+      audio.addEventListener("waiting", function () {
+        if (!audio.paused) {
+          setStatus("缓冲中…", false);
+        }
+      });
+
+      audio.addEventListener("pause", function () {
+        setPlayingUI(false);
+        if (!audio.ended && !hasError) {
+          setStatus("已暂停 · 点击继续", false);
+        }
+      });
+
+      audio.addEventListener("ended", function () {
+        setPlayingUI(false);
+        setProgressUI(1);
+        setStatus("播放完成 · 点击重听", false);
+      });
+
+      audio.addEventListener("error", function () {
+        hasError = true;
+        setPlayingUI(false);
+        setStatus("音频加载失败，请点击按钮重试", true);
+      });
+
+      audio.addEventListener("timeupdate", function () {
+        if (isSeeking) return;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          setProgressUI(audio.currentTime / audio.duration);
+        }
+      });
+
+      progress.addEventListener("input", function () {
+        isSeeking = true;
+        var ratio = Number(progress.value) / 1000;
+        setProgressUI(ratio);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          currentTimeEl.textContent = formatTime(ratio * audio.duration);
+        }
+      });
+
+      function commitSeek() {
+        if (!isSeeking) return;
+        var ratio = Number(progress.value) / 1000;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = ratio * audio.duration;
+        }
+        isSeeking = false;
+      }
+
+      progress.addEventListener("change", commitSeek);
+      progress.addEventListener("pointerup", commitSeek);
+      progress.addEventListener("touchend", commitSeek);
+
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: "十岁，向未来出发",
+            artist: "唐俊熙（2023级5班）",
+            album: "成长作品集"
+          });
+        } catch (_) {}
+      }
+    })();
+  </script>
+</body>
+</html>
